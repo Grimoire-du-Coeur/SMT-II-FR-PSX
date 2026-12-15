@@ -10,3 +10,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+  # Versions figées de pytest et ruff (requirements-dev.txt).
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    labels: ["dependencies"]

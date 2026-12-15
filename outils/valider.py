@@ -26,8 +26,8 @@ POLICE = json.loads((RACINE / "police" / "caracteres.json").read_text(encoding="
 ACCENTS = set(POLICE["accents"])
 INTERDITS = POLICE["interdits"]
 CHAMPS = {"id", "en", "fr", "max_octets", "note", "a_revoir", "commentaire"}
-LARGEUR_LIGNE = 32          # caractères ; la boîte de dialogue en affiche ~30
-COUPURES = {"CR", "PG", "WT"}   # balises après lesquelles le texte repart en début de ligne
+LARGEUR_LIGNE = 32  # caractères ; la boîte de dialogue en affiche ~30
+COUPURES = {"CR", "PG", "WT"}  # balises après lesquelles le texte repart en début de ligne
 
 
 @dataclass
@@ -65,7 +65,7 @@ def charger_dictionnaire() -> list[tuple[str, str]]:
             en = re.sub(r"\*\(.*?\)\*", "", cols[0]).split("/")[0].strip().strip("*`")
             fr = cols[1].split("/")[0].strip()
             if fr.startswith(("*", "—")) or "," in en:
-                continue            # « inchangés », listes de noms : rien à contrôler
+                continue  # « inchangés », listes de noms : rien à contrôler
             fr = fr.strip("`")
             if en and fr and en != fr and len(en) > 2:
                 out.append((en, fr))
@@ -133,13 +133,13 @@ def valider(fichiers: list[Path] | None) -> list[Message]:
                 m("ERREUR", "cette entrée n'existe pas dans l'amont (id modifié ?)")
                 continue
             if e.get("en") != c.en:
-                m("ERREUR", "le champ \"en\" a été modifié : il ne faut toucher qu'à \"fr\"")
+                m("ERREUR", 'le champ "en" a été modifié : il ne faut toucher qu\'à "fr"')
             fr = e.get("fr", "")
             if not isinstance(fr, str):
-                m("ERREUR", "\"fr\" doit être une chaîne")
+                m("ERREUR", '"fr" doit être une chaîne')
                 continue
             if e.get("a_revoir"):
-                m("ATTENTION", "l'anglais a changé depuis la traduction : relire puis retirer \"a_revoir\"")
+                m("ATTENTION", 'l\'anglais a changé depuis la traduction : relire puis retirer "a_revoir"')
             if not fr:
                 continue
 
@@ -147,8 +147,11 @@ def valider(fichiers: list[Path] | None) -> list[Message]:
             if c.elements is not None:
                 be, bf = balises(c.en), balises(fr)
                 if be != bf:
-                    m("ERREUR", f"balises différentes de l'anglais : {''.join('{'+b+'}' for b in bf)} "
-                                f"au lieu de {''.join('{'+b+'}' for b in be)}")
+                    m(
+                        "ERREUR",
+                        f"balises différentes de l'anglais : {''.join('{' + b + '}' for b in bf)} "
+                        f"au lieu de {''.join('{' + b + '}' for b in be)}",
+                    )
                 if re.search(r"[{}]", re.sub(r"\{[^{}]*\}", "", fr)):
                     m("ERREUR", "accolade isolée : une balise est mal fermée")
             # 2. Caractères.
@@ -172,7 +175,10 @@ def valider(fichiers: list[Path] | None) -> list[Message]:
                 limite = max(LARGEUR_LIGNE, *(len(x) for x in lignes(c.en)))
                 for x in lignes(fr):
                     if len(x) > limite:
-                        m("ATTENTION", f"ligne de {len(x)} caractères (limite ~{limite}) : « {x[:40]}… » — ajouter un {{CR}} ?")
+                        m(
+                            "ATTENTION",
+                            f"ligne de {len(x)} caractères (limite ~{limite}) : « {x[:40]}… » — ajouter un {{CR}} ?",
+                        )
             # 4. Typographie (convention du Grimoire, cf. CONTRIBUTING.md).
             # Une balise compte comme un mot : « Congédier {MG}? » est correct.
             if re.search(r"\w \?|\w !|\w :", re.sub(r"\{[^{}]*\}", "X", fr)):
@@ -186,7 +192,7 @@ def valider(fichiers: list[Path] | None) -> list[Message]:
                 m("ATTENTION", f"dictionnaire : « {en_t} » se traduit « {fr_t} »")
 
     if fichiers is None:
-        for (rel, ident) in sorted(set(amont) - presents):
+        for rel, ident in sorted(set(amont) - presents):
             msgs.append(Message("ERREUR", rel, ident, "entrée de l'amont absente : lancer  python outils/extraire.py"))
     return msgs
 

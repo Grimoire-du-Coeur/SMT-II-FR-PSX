@@ -32,11 +32,13 @@ TRAD = RACINE / "trad"
 
 # Codes de contrôle des dialogues (tools/translate_pipeline.py, CTRL_NAME et
 # AB_CTRL_INDEX). Ce ne sont pas du texte : ils s'écrivent {CR}, {WT}...
+# fmt: off
 CONTROLES = {
     "CR", "WT", "PG", "ED", "SY", "SN", "Fe", "TI", "IT", "FI", "FO", "NI", "AG",
     "SU", "S2", "MN", "KO", "OT", "ZK", "ZO", "MG", "MH", "PP", "AL", "SE", "TW",
 } | {f"A{i:02X}" for i in (0x0E, 0x0F, 0x14, 0x61, 0x62, 0x63, 0x64, 0x65,
                             0x66, 0x67, 0x68, 0x69, 0x6B, 0x6E, 0x6F)}
+# fmt: on
 
 BALISE = re.compile(r"\{([^{}]*)\}")
 
@@ -45,22 +47,37 @@ BALISE = re.compile(r"\{([^{}]*)\}")
 class Table:
     """Une structure de données traduisible dans un module amont."""
 
-    module: str          # nom du fichier dans amont/tools, sans .py
-    variable: str        # nom de la variable au niveau du module
-    genre: str           # "trans" | "liste" | "dict" | "liste0" | "dict1"
-    fichier: str         # chemin du JSON sous trad/ ; "{page}" pour les dialogues
-    titre: str           # libellé humain (SUIVI.md)
-    categorie: str       # regroupement des badges
-    max_car: int | None = None   # limite stricte en caractères, si connue
-    ascii_seul: bool = False     # chemin d'affichage sans accents possibles
+    module: str  # nom du fichier dans amont/tools, sans .py
+    variable: str  # nom de la variable au niveau du module
+    genre: str  # "trans" | "liste" | "dict" | "liste0" | "dict1"
+    fichier: str  # chemin du JSON sous trad/ ; "{page}" pour les dialogues
+    titre: str  # libellé humain (SUIVI.md)
+    categorie: str  # regroupement des badges
+    max_car: int | None = None  # limite stricte en caractères, si connue
+    ascii_seul: bool = False  # chemin d'affichage sans accents possibles
 
 
 TABLES: list[Table] = [
     Table("translations", "TRANS", "trans", "dialogues/{page}.json", "Dialogues", "dialogues"),
     Table("sys_strings", "SYS", "dict1", "systeme/sys.json", "Système — sauvegarde & carte mémoire", "systeme"),
     Table("sys_strings", "RETRANSLATED", "dict", "systeme/retraduit.json", "Système — COMP & invocations", "systeme"),
-    Table("sys_strings", "ASCII_FIT_ENGLISH", "dict", "systeme/ascii.json", "Système — messages courts (ASCII)", "systeme", ascii_seul=True),
-    Table("sys_strings", "AUDITED_SYSTEM_TEXT", "dict", "systeme/audite.json", "Système — menus, aide, boutiques", "systeme"),
+    Table(
+        "sys_strings",
+        "ASCII_FIT_ENGLISH",
+        "dict",
+        "systeme/ascii.json",
+        "Système — messages courts (ASCII)",
+        "systeme",
+        ascii_seul=True,
+    ),
+    Table(
+        "sys_strings",
+        "AUDITED_SYSTEM_TEXT",
+        "dict",
+        "systeme/audite.json",
+        "Système — menus, aide, boutiques",
+        "systeme",
+    ),
     Table("menu_table", "MENU", "dict", "menus/commandes.json", "Menus — commandes", "menus"),
     Table("menu_table", "AB_MENU", "liste", "menus/negociation.json", "Menus — négociation", "menus"),
     Table("name_tables", "DEMONS", "liste", "noms/demons.json", "Noms — démons", "noms"),
@@ -106,9 +123,9 @@ class Chaine:
 class Element:
     """Un élément d'une liste de dialogue : texte ou contrôle."""
 
-    texte: str | None          # None si contrôle
-    balise: str | None         # "CR", "0xc095,True"... si contrôle
-    source: str                # texte source exact de l'élément
+    texte: str | None  # None si contrôle
+    balise: str | None  # "CR", "0xc095,True"... si contrôle
+    source: str  # texte source exact de l'élément
 
 
 @dataclass
@@ -116,7 +133,7 @@ class Module:
     nom: str
     octets: bytes
     arbre: ast.Module
-    lignes: list[int] = field(default_factory=list)   # offset octet de chaque ligne
+    lignes: list[int] = field(default_factory=list)  # offset octet de chaque ligne
 
     @classmethod
     def charger(cls, nom: str, racine: Path = AMONT) -> Module:
@@ -192,7 +209,7 @@ def decouper(s: str) -> list[tuple[str, str]]:
     out, pos = [], 0
     for m in BALISE.finditer(s):
         if m.start() > pos:
-            out.append(("t", s[pos:m.start()]))
+            out.append(("t", s[pos : m.start()]))
         out.append(("b", m.group(1)))
         pos = m.end()
     if pos < len(s):
@@ -221,9 +238,18 @@ def extraire(racine: Path = AMONT) -> list[Chaine]:
                 vus.add(ident)
                 els = elements_dialogue(mod, v)
                 if not any(e.texte for e in els):
-                    continue          # entrée purement technique : rien à traduire
-                chaines.append(Chaine(t, ident, rendre(els), span=mod.span(v), elements=els,
-                                      note=mod.commentaire_au_dessus(k), page=page_dialogue(cle)))
+                    continue  # entrée purement technique : rien à traduire
+                chaines.append(
+                    Chaine(
+                        t,
+                        ident,
+                        rendre(els),
+                        span=mod.span(v),
+                        elements=els,
+                        note=mod.commentaire_au_dessus(k),
+                        page=page_dialogue(cle),
+                    )
+                )
         elif t.genre in ("liste", "liste0"):
             for i, e in enumerate(val.elts):
                 if t.genre == "liste0":

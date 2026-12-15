@@ -113,8 +113,7 @@ def copier_amont(sortie: Path) -> None:
             if p.name == "build" or p.suffix.lower() in (".bin", ".cue"):
                 continue
             shutil.rmtree(p) if p.is_dir() else p.unlink()
-    shutil.copytree(AMONT, sortie, dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns(".git", "__pycache__"))
+    shutil.copytree(AMONT, sortie, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "__pycache__"))
 
 
 def verifier_import(sortie: Path, modules: list[str]) -> None:

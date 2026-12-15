@@ -37,8 +37,12 @@ def png(chemin, pixels):
     def bloc(t, d):
         return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
 
-    chemin.write_bytes(b"\x89PNG\r\n\x1a\n" + bloc(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
-                       + bloc(b"IDAT", zlib.compress(brut, 9)) + bloc(b"IEND", b""))
+    chemin.write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + bloc(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+        + bloc(b"IDAT", zlib.compress(brut, 9))
+        + bloc(b"IEND", b"")
+    )
 
 
 def main():

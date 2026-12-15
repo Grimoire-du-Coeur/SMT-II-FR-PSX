@@ -1,0 +1,6 @@
+# Réglages de ruff pour outils/, police/ et tests/ (voir docs/TECHNIQUE.md).
+# Règles par défaut de la version figée dans requirements-dev.txt.
+target-version = "py310"
+line-length = 120
+# Le code de Roman215 n'est jamais modifié à la main.
+extend-exclude = ["amont"]
