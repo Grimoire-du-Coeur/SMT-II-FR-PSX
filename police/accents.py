@@ -18,6 +18,7 @@ vérifié en jeu. Voir police/README.md pour la suite.
 from __future__ import annotations
 
 # lettre accentuée -> (lettre de base, accent)
+# fmt: off
 ACCENTS = {
     "é": ("e", "aigu"), "è": ("e", "grave"), "ê": ("e", "circ"), "ë": ("e", "trema"),
     "à": ("a", "grave"), "â": ("a", "circ"), "ä": ("a", "trema"),
@@ -29,6 +30,7 @@ ACCENTS = {
     "À": ("A", "grave"), "Â": ("A", "circ"), "Ô": ("O", "circ"), "Î": ("I", "circ"),
     "Ï": ("I", "trema"), "Ù": ("U", "grave"), "Û": ("U", "circ"), "Ç": ("C", "cedille"),
 }
+# fmt: on
 
 # Motifs de 3 colonnes centrés sur la lettre ; "X" = pixel allumé.
 MOTIFS = {
@@ -83,7 +85,7 @@ def composer(base: Bitmap, accent: str, lettre: str = "") -> Bitmap | None:
             if y0 <= bas - 1:
                 return None
     else:
-        y0 = haut - 1 - len(motif)       # une ligne de vide entre accent et lettre
+        y0 = haut - 1 - len(motif)  # une ligne de vide entre accent et lettre
         if y0 < 0:
             return None
     for dy, ligne in enumerate(motif):
@@ -95,8 +97,10 @@ def composer(base: Bitmap, accent: str, lettre: str = "") -> Bitmap | None:
 
 def depuis_octets(data: bytes, largeur: int, hauteur: int) -> Bitmap:
     """Bitmap 1 bit/pixel, bit de poids fort à gauche, lignes contiguës."""
-    return [[(data[(y * largeur + x) >> 3] >> (7 - ((y * largeur + x) & 7))) & 1
-             for x in range(largeur)] for y in range(hauteur)]
+    return [
+        [(data[(y * largeur + x) >> 3] >> (7 - ((y * largeur + x) & 7))) & 1 for x in range(largeur)]
+        for y in range(hauteur)
+    ]
 
 
 def vers_octets(rows: Bitmap) -> bytes:

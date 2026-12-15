@@ -14,9 +14,16 @@ on:
 permissions:
   contents: read
 
+# Un nouvel envoi sur une proposition annule la vérification précédente.
+# Sur main, chaque fusion va au bout.
+concurrency:
+  group: valider-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   traductions:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,6 +62,7 @@ jobs:
 
   outils:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -62,13 +70,18 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pip install pytest
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Style du code (ruff check)
+        run: python -m ruff check --output-format=github outils police tests
+      - name: Mise en forme du code (ruff format)
+        run: python -m ruff format --check outils police tests
       - run: python -m pytest -q tests
       - name: La réinjection produit des modules valides
         run: python outils/injecter.py
 
   sans-donnees-du-jeu:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - run: python3 outils/sans_donnees_jeu.py

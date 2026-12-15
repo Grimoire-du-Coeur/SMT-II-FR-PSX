@@ -71,9 +71,14 @@ documentées dans le README de l'amont.
 ## Tests
 
 ```bash
-python -m pip install pytest
+python -m pip install -r requirements-dev.txt
 python -m pytest tests
+python -m ruff check outils police tests
+python -m ruff format outils police tests      # --check pour vérifier sans réécrire
 ```
+
+La CI lance ces mêmes commandes. Les versions de pytest et de ruff sont
+figées dans `requirements-dev.txt`, les réglages de ruff sont dans `ruff.toml`.
 
 Les tests vérifient notamment :
 

@@ -61,8 +61,14 @@ def couleur(p):
 
 def badge(label, f, t):
     p = pct(f, t)
-    return {"schemaVersion": 1, "label": label, "message": f"{p} %", "color": couleur(p),
-            "labelColor": "0D0D0D", "style": "for-the-badge"}
+    return {
+        "schemaVersion": 1,
+        "label": label,
+        "message": f"{p} %",
+        "color": couleur(p),
+        "labelColor": "0D0D0D",
+        "style": "for-the-badge",
+    }
 
 
 def main() -> int:
@@ -84,34 +90,50 @@ def main() -> int:
     if args.court:
         return 0
 
-    md = ["# Avancement de la traduction", "",
-          "> Fichier **généré** par `outils/stats.py`. Ne pas le modifier à la main : chaque fusion l'écrase.",
-          "", "```text", bloc, "```", "",
-          ("Une entrée compte comme traduite dès que son champ `fr` est rempli. Sans traduction, "
-           "le jeu affiche l'anglais de Roman215 : le patch reste jouable à chaque étape."), "",
-          "## Par fichier", "", "| Fichier | Traduits | % |", "|---|---:|---:|"]
+    md = [
+        "# Avancement de la traduction",
+        "",
+        "> Fichier **généré** par `outils/stats.py`. Ne pas le modifier à la main : chaque fusion l'écrase.",
+        "",
+        "```text",
+        bloc,
+        "```",
+        "",
+        (
+            "Une entrée compte comme traduite dès que son champ `fr` est rempli. Sans traduction, "
+            "le jeu affiche l'anglais de Roman215 : le patch reste jouable à chaque étape."
+        ),
+        "",
+        "## Par fichier",
+        "",
+        "| Fichier | Traduits | % |",
+        "|---|---:|---:|",
+    ]
     for rel, (f, t) in sorted(par_fichier.items()):
         md.append(f"| [`{rel}`](trad/{rel}) | {nb(f)} / {nb(t)} | {pct(f, t)} % |")
     if revoir:
-        md += ["", "## À revoir", "",
-               "L'anglais de l'amont a changé depuis que ces lignes ont été traduites.", ""]
+        md += ["", "## À revoir", "", "L'anglais de l'amont a changé depuis que ces lignes ont été traduites.", ""]
         md += [f"- [`{rel}`](trad/{rel}) — `{i}`" for rel, i in revoir]
     (RACINE / "SUIVI.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
 
     gh = RACINE / ".github"
     gh.mkdir(exist_ok=True)
-    (gh / "badge.json").write_text(json.dumps(badge("traduction", tf, tt)) + "\n",
-                                   encoding="utf-8", newline="\n")
+    (gh / "badge.json").write_text(json.dumps(badge("traduction", tf, tt)) + "\n", encoding="utf-8", newline="\n")
     for cat, nom in CATEGORIES.items():
         f, t = par_cat[cat]
-        (gh / f"badge_{cat}.json").write_text(json.dumps(badge(nom.lower(), f, t), ensure_ascii=False) + "\n",
-                                               encoding="utf-8", newline="\n")
+        (gh / f"badge_{cat}.json").write_text(
+            json.dumps(badge(nom.lower(), f, t), ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        )
 
     readme = RACINE / "README.md"
     if readme.exists():
         txt = readme.read_text(encoding="utf-8")
-        neuf = re.sub(r"(<!-- avancement:debut -->\n).*?(\n<!-- avancement:fin -->)",
-                      lambda m: m.group(1) + "```text\n" + bloc + "\n```" + m.group(2), txt, flags=re.DOTALL)
+        neuf = re.sub(
+            r"(<!-- avancement:debut -->\n).*?(\n<!-- avancement:fin -->)",
+            lambda m: m.group(1) + "```text\n" + bloc + "\n```" + m.group(2),
+            txt,
+            flags=re.DOTALL,
+        )
         if neuf != txt:
             readme.write_text(neuf, encoding="utf-8", newline="\n")
     return 0

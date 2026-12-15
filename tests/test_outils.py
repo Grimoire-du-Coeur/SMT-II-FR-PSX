@@ -1,6 +1,6 @@
 """Tests de la chaîne extraire -> trad/ -> injecter.
 
-    python -m pytest tests
+python -m pytest tests
 """
 
 import ast
