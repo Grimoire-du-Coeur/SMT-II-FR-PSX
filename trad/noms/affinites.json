@@ -2,206 +2,206 @@
   {
     "id": "破魔が無効",
     "en": "Null Expel",
-    "fr": ""
+    "fr": "Annule Expel"
   },
   {
     "id": "破魔・物理に強い",
     "en": "Str: Expel, Phys",
-    "fr": ""
+    "fr": "Rés: Expel, Phys"
   },
   {
     "id": "魔法に強い",
     "en": "Str: Magic",
-    "fr": ""
+    "fr": "Rés: Magie"
   },
   {
     "id": "突撃を吸収/魔法に強い",
     "en": "Absorb Charge\nStr: Magic",
-    "fr": ""
+    "fr": "Absorbe Charge\nRés: Magie"
   },
   {
     "id": "呪殺・魔力に弱く/ガンに強い",
     "en": "Wk: Death, Magic\nStr: Gun",
-    "fr": ""
+    "fr": "Fbl: Mort, Magie\nRés: Tir"
   },
   {
     "id": "神経・呪殺/魔力・緊縛に強い",
     "en": "Str: Nerve, Death,\nMagic, Bind",
-    "fr": ""
+    "fr": "Rés: Nerf, Mort,\nMagie, Entrave"
   },
   {
     "id": "呪殺を反射/電撃に強い",
     "en": "Reflect Death\nStr: Elec",
-    "fr": ""
+    "fr": "Renvoie Mort\nRés: Élec"
   },
   {
     "id": "火炎吸収/打撃系技反射",
     "en": "Absorb Fire\nReflect Strike",
-    "fr": ""
+    "fr": "Absorbe Feu\nRenvoie Frappe"
   },
   {
     "id": "ガン以外の/物理攻撃に強い",
     "en": "Str: Phys (not Gun)",
-    "fr": ""
+    "fr": "Rés: Phys (sf Tir)"
   },
   {
     "id": "火炎・破魔に弱く/神経に強い",
     "en": "Wk: Fire, Expel\nStr: Nerve",
-    "fr": ""
+    "fr": "Fbl: Feu, Expel\nRés: Nerf"
   },
   {
     "id": "破魔・呪殺/魔力を反射",
     "en": "Reflect Expel,\nDeath, Magic",
-    "fr": ""
+    "fr": "Renvoie Expel,\nMort, Magie"
   },
   {
     "id": "電撃反射/破魔に強い",
     "en": "Reflect Elec\nStr: Expel",
-    "fr": ""
+    "fr": "Renvoie Élec\nRés: Expel"
   },
   {
     "id": "電撃・衝撃/物理に強い",
     "en": "Str: Elec, Force,\nPhys",
-    "fr": ""
+    "fr": "Rés: Élec, Force,\nPhys"
   },
   {
     "id": "氷結吸収/火炎に弱い",
     "en": "Absorb Ice\nWk: Fire",
-    "fr": ""
+    "fr": "Absorbe Glace\nFbl: Feu"
   },
   {
     "id": "物理に強く/魔力に弱い",
     "en": "Str: Phys\nWk: Magic",
-    "fr": ""
+    "fr": "Rés: Phys\nFbl: Magie"
   },
   {
     "id": "物理に強い",
     "en": "Str: Phys",
-    "fr": ""
+    "fr": "Rés: Phys"
   },
   {
     "id": "電撃に弱い",
     "en": "Wk: Elec",
-    "fr": ""
+    "fr": "Fbl: Élec"
   },
   {
     "id": "剣に強く/他の物理無効",
     "en": "Str: Sword\nNull other Phys",
-    "fr": ""
+    "fr": "Rés: Épée\nAnnule autre Phys"
   },
   {
     "id": "魔法を反射/物理に弱い",
     "en": "Reflect Magic\nWk: Phys",
-    "fr": ""
+    "fr": "Renvoie Magie\nFbl: Phys"
   },
   {
     "id": "魔法吸収/物理に弱い",
     "en": "Absorb Magic\nWk: Phys",
-    "fr": ""
+    "fr": "Absorbe Magie\nFbl: Phys"
   },
   {
     "id": "電撃に強い",
     "en": "Str: Elec",
-    "fr": ""
+    "fr": "Rés: Élec"
   },
   {
     "id": "火炎吸収/氷結に弱い",
     "en": "Absorb Fire\nWk: Ice",
-    "fr": ""
+    "fr": "Absorbe Feu\nFbl: Glace"
   },
   {
     "id": "火炎・氷結/電撃に弱い",
     "en": "Wk: Fire, Ice,\nElec",
-    "fr": ""
+    "fr": "Fbl: Feu, Glace,\nÉlec"
   },
   {
     "id": "全体的に強い/破魔が無効",
     "en": "Str overall\nNull Expel",
-    "fr": ""
+    "fr": "Rés: Tout\nAnnule Expel"
   },
   {
     "id": "火炎に強い",
     "en": "Str: Fire",
-    "fr": ""
+    "fr": "Rés: Feu"
   },
   {
     "id": "氷結反射/火炎に弱い",
     "en": "Reflect Ice\nWk: Fire",
-    "fr": ""
+    "fr": "Renvoie Glace\nFbl: Feu"
   },
   {
     "id": "物理を反射/魔法に弱い",
     "en": "Reflect Phys\nWk: Magic",
-    "fr": ""
+    "fr": "Renvoie Phys\nFbl: Magie"
   },
   {
     "id": "物理に強く/電撃に弱い",
     "en": "Str: Phys\nWk: Elec",
-    "fr": ""
+    "fr": "Rés: Phys\nFbl: Élec"
   },
   {
     "id": "破魔に弱く/物理に強い",
     "en": "Wk: Expel\nStr: Phys",
-    "fr": ""
+    "fr": "Fbl: Expel\nRés: Phys"
   },
   {
     "id": "神経・破魔/魔力が無効",
     "en": "Null Nerve,\nExpel, Magic",
-    "fr": ""
+    "fr": "Annule Nerf,\nExpel, Magie"
   },
   {
     "id": "火炎を吸収/氷結に弱い",
     "en": "Absorb Fire\nWk: Ice",
-    "fr": ""
+    "fr": "Absorbe Feu\nFbl: Glace"
   },
   {
     "id": "電撃を吸収/衝撃に弱い",
     "en": "Absorb Elec\nWk: Force",
-    "fr": ""
+    "fr": "Absorbe Élec\nFbl: Force"
   },
   {
     "id": "火炎反射/氷結に弱い",
     "en": "Reflect Fire\nWk: Ice",
-    "fr": ""
+    "fr": "Renvoie Feu\nFbl: Glace"
   },
   {
     "id": "電撃に弱く/破魔に強い",
     "en": "Wk: Elec\nStr: Expel",
-    "fr": ""
+    "fr": "Fbl: Élec\nRés: Expel"
   },
   {
     "id": "破魔・魔力/緊縛に弱い",
     "en": "Wk: Expel,\nMagic, Bind",
-    "fr": ""
+    "fr": "Fbl: Expel,\nMagie, Entrave"
   },
   {
     "id": "精神系魔法を反射/物理に弱い",
     "en": "Reflect Mind\nWk: Phys",
-    "fr": ""
+    "fr": "Renvoie Esprit\nFbl: Phys"
   },
   {
     "id": "火炎・氷結/呪殺反射/破魔に弱い",
     "en": "Refl Fire,Ice\nDeath\nWk: Expel",
-    "fr": ""
+    "fr": "Renv Feu,Glace\nMort\nFbl: Expel"
   },
   {
     "id": "衝撃・突撃に強い",
     "en": "Str: Force, Charge",
-    "fr": ""
+    "fr": "Rés: Force, Charge"
   },
   {
     "id": "氷結に強い",
     "en": "Str: Ice",
-    "fr": ""
+    "fr": "Rés: Glace"
   },
   {
     "id": "火炎・氷結に強く/物理に弱い",
     "en": "Str: Fire, Ice\nWk: Phys",
-    "fr": ""
+    "fr": "Rés: Feu, Glace\nFbl: Phys"
   },
   {
     "id": "呪殺が効きにくい",
     "en": "Resist Death",
-    "fr": ""
+    "fr": "Résiste à Mort"
   }
 ]
