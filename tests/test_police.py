@@ -7,7 +7,7 @@ sys.path.insert(0, str(RACINE / "police"))
 
 import accents as A
 
-E_8x10 = A.depuis_octets(bytes.fromhex("000000007088f8807800"), 8, 10)   # « e » de Roman215
+E_8x10 = A.depuis_octets(bytes.fromhex("000000007088f8807800"), 8, 10)  # « e » de Roman215
 
 
 def test_aller_retour_octets():
@@ -17,8 +17,8 @@ def test_aller_retour_octets():
 def test_e_aigu_pose_au_dessus_avec_une_ligne_de_vide():
     g = A.composer(E_8x10, "aigu", "e")
     assert g[:4] != E_8x10[:4]
-    assert not any(g[3])                  # ligne de séparation
-    assert g[4:] == E_8x10[4:]            # la lettre n'a pas bougé
+    assert not any(g[3])  # ligne de séparation
+    assert g[4:] == E_8x10[4:]  # la lettre n'a pas bougé
 
 
 def test_majuscule_sans_place_refusee():
@@ -29,7 +29,7 @@ def test_majuscule_sans_place_refusee():
 def test_i_perd_son_point():
     i = A.depuis_octets(bytes.fromhex("00200000602020207000"), 8, 10)
     g = A.composer(i, "trema", "i")
-    assert g[1] == [0] * 8                # l'ancien point est effacé
+    assert g[1] == [0] * 8  # l'ancien point est effacé
 
 
 def test_cedille_sous_la_lettre():

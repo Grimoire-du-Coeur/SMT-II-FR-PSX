@@ -44,8 +44,11 @@ def construire() -> tuple[dict, list[dict], list[str]]:
         if old.get("commentaire"):
             e["commentaire"] = old["commentaire"]
         fichiers[p].append(e)
-    orphelins = [dict(e, fichier=rel) for (rel, i), e in anciennes.items()
-                 if rel != "_orphelins.json" and (rel, i) not in vus and e.get("fr")]
+    orphelins = [
+        dict(e, fichier=rel)
+        for (rel, i), e in anciennes.items()
+        if rel != "_orphelins.json" and (rel, i) not in vus and e.get("fr")
+    ]
     return fichiers, orphelins, revoir
 
 

@@ -9,6 +9,8 @@
   <a href="https://github.com/Roman215/smt2-psx-translation"><img src="https://img.shields.io/badge/base-Roman215%20v0.2.3-D9B66A?style=for-the-badge&labelColor=0D0D0D" alt="base : traduction anglaise de Roman215 v0.2.3"></a>
 </p>
 
+**Page du projet : [personalegrimoireducoeur.fr/smt2](https://personalegrimoireducoeur.fr/smt2/)**
+
 <img src="assets/jaquette.jpg" align="right" width="240" alt="Jaquette japonaise de Shin Megami Tensei II sur PlayStation (SLPM-86924)">
 
 **Fan-traduction française de *Shin Megami Tensei II*** sur PlayStation
@@ -34,14 +36,14 @@ choisir.
 
 <!-- avancement:debut -->
 ```text
-Dialogues      █░░░░░░░░░░░░░░░░░░░░░░░    6 %      300 / 4 914 textes
+Dialogues      ██░░░░░░░░░░░░░░░░░░░░░░    8 %      415 / 4 914 textes
 Système        ░░░░░░░░░░░░░░░░░░░░░░░░    0 %        0 / 554 textes
 Menus          ██████████░░░░░░░░░░░░░░   42 %      107 / 249 textes
 Noms           █░░░░░░░░░░░░░░░░░░░░░░░    4 %       48 / 1 114 textes
 Cartes         ░░░░░░░░░░░░░░░░░░░░░░░░    0 %        0 / 142 textes
 Équipe         ████████████████████████  100 %        7 / 7 textes
 
-Total          ██░░░░░░░░░░░░░░░░░░░░░░    6 %      462 / 6 980 textes
+Total          ██░░░░░░░░░░░░░░░░░░░░░░    8 %      577 / 6 980 textes
 ```
 <!-- avancement:fin -->
 
@@ -130,6 +132,8 @@ gameplay amélioré, patch xdelta) sont celles de Roman215 : voir le
 Les versions publiques seront distribuées uniquement sous forme de **patch
 xdelta**, à appliquer avec [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher/releases).
 
+Quand le patch sortira, il sera annoncé sur la [page du projet](https://personalegrimoireducoeur.fr/smt2/) du site, et le [patcher en ligne](https://personalegrimoireducoeur.fr/patcher/) permettra aussi de l'appliquer dans le navigateur.
+
 <img src="assets/separateur.svg" width="100%" alt="">
 
 ## Mentions légales
@@ -162,3 +166,11 @@ fans, sans aucun but commercial.
 Un immense merci à **Roman215**, sans qui cette version n'existerait pas,
 ainsi qu'à toute la communauté Megami Tensei et aux développeurs d'outils
 de romhacking qui rendent ce genre de projet possible.
+
+<img src="assets/separateur.svg" width="100%" alt="">
+
+## Liens
+
+- [Page du projet sur le site](https://personalegrimoireducoeur.fr/smt2/)
+- [Fiche du jeu](https://personalegrimoireducoeur.fr/jeux/shin-megami-tensei-ii-psx-fr/)
+- [Patcher en ligne](https://personalegrimoireducoeur.fr/patcher/)

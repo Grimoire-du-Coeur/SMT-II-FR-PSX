@@ -10,22 +10,25 @@ import subprocess
 import sys
 from pathlib import Path
 
+# fmt: off
 INTERDITS = {".bin", ".cue", ".iso", ".img", ".chd", ".pbp", ".ecm", ".str", ".xa", ".vab", ".seq",
              ".tim", ".xdelta", ".sav", ".mcr", ".mcd", ".sstate", ".exe"}
+# fmt: on
 NOMS = ("SLPM_869", "SLPM-869", "SYSTEM.CNF")
-TAILLE_MAX = 2 * 1024 * 1024          # 2 Mo : largement assez pour une capture
+TAILLE_MAX = 2 * 1024 * 1024  # 2 Mo : largement assez pour une capture
 EXCEPTIONS_TAILLE = set()
 
 
 def main() -> int:
     racine = Path(__file__).resolve().parent.parent
-    suivis = subprocess.run(["git", "ls-files"], cwd=racine, capture_output=True, text=True,
-                            check=True).stdout.splitlines()
+    suivis = subprocess.run(
+        ["git", "ls-files"], cwd=racine, capture_output=True, text=True, check=True
+    ).stdout.splitlines()
     fautes = []
     for f in suivis:
         p = racine / f
         if not p.is_file():
-            continue            # sous-module
+            continue  # sous-module
         if p.suffix.lower() in INTERDITS:
             fautes.append(f"{f} : type de fichier interdit ({p.suffix})")
         elif any(n.lower() in p.name.lower() for n in NOMS) and p.suffix.lower() not in (".jpg", ".png"):
